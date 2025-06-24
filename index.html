@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>French Spelling game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>French Spelling game</h1>
+    <p>Type the word you hear:</p>
+    
+<div id="currentWord" style="display:none;"></div>
+    
+    <input type="text" id="userInput" class="input" autocapitalize="none" placeholder="Type the word here">
+<button onclick="submitAnswer()">Submit</button>
+<button onclick="speakCurrentWord()">Hear Again</button>
+    
+    <div class="response" id="response"></div>
+    <div class="score" id="score"></div>
+    
+    <script src="words.js"></script>
+    <script src="script.js"></script>
+    V1.1
+</body>
+</html>
