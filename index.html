@@ -1,25 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>French Spelling game</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictée – French Spelling Game</title>
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
-    <h1>French Spelling game</h1>
-    <p>Type the word you hear:</p>
-    
-<div id="currentWord" style="display:none;"></div>
-    
-    <input type="text" id="userInput" class="input" autocapitalize="none" placeholder="Type the word here">
-<button onclick="submitAnswer()">Submit</button>
-<button onclick="speakCurrentWord()">Hear Again</button>
-    
-    <div class="response" id="response"></div>
-    <div class="score" id="score"></div>
-    
-    <script src="words.js"></script>
-    <script src="script.js"></script>
-    V1.1
+<main>
+  <div id="err" class="note" hidden></div>
+  <header>
+    <h1>Dictée</h1>
+    <p class="sub">Listen, then spell it in French.</p>
+  </header>
+
+  <section id="menu">
+    <div id="levels" class="levels"></div>
+    <label class="opt">Words per round
+      <select id="roundLen"><option value="10">10</option><option value="15" selected>15</option><option value="25">25</option><option value="0">All</option></select>
+    </label>
+    <details class="snd"><summary>Sound not working?</summary>
+      <p class="note2">1. Tap the beep. If you can’t hear it, the problem is your phone or browser audio (iPhone: flip the silent switch; Android: raise media volume).</p>
+      <button id="testBeep" class="ghost sm">🔔 Beep test</button>
+      <p class="note2">2. Then test the French voice, or pick another one.</p>
+      <select id="voiceSel"><option value="">Auto (recommended)</option></select>
+      <button id="testVoice" class="ghost sm">🔊 Test French voice</button>
+    </details>
+  </section>
+
+  <section id="game" hidden>
+    <div class="bar">
+      <button class="link" id="back">← Levels</button>
+      <span id="levelName"></span>
+      <span id="progress"></span>
+    </div>
+    <p id="prompt" class="prompt"></p>
+    <div class="listen">
+      <button id="hear" class="big">🔊 Hear it</button>
+      <button id="slow" class="ghost">🐢 Slower</button>
+    </div>
+    <input id="answer" type="text" lang="fr" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" placeholder="Type here">
+    <div id="accents" class="accents" aria-label="Accent keys"></div>
+    <button id="check" class="primary">Check</button>
+    <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+    <div id="score" class="score"></div>
+    <p id="voiceNote" class="note" hidden></p>
+  </section>
+
+  <section id="done" hidden>
+    <h2 id="finalScore"></h2>
+    <div id="misses"></div>
+    <button id="practice" class="primary" hidden>Practice missed words</button>
+    <button id="again" class="ghost">Play again</button>
+    <button id="toMenu" class="ghost">Back to levels</button>
+  </section>
+  <section id="logSec" class="log">
+    <div class="logHead"><h2>Error log <span id="logCount"></span></h2>
+      <span><button id="logPractice" class="ghost sm">Practice all</button> <button id="logClear" class="ghost sm">Clear</button></span></div>
+    <ul id="logList"></ul>
+  </section>
+</main>
+<script src="words.js?v=5"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
